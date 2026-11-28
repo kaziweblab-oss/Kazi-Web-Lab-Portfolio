@@ -10,5 +10,7 @@ if (!DBURL) {
 
 app.listen(PORT, async () => {
   await connectDB(DBURL);
-  console.log(`Your server is Successfully Running.`);
+  console.log(
+    `Your server is Successfully Deploy.`,
+  );
 });

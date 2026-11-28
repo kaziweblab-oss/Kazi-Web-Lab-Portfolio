@@ -12,7 +12,7 @@ export const Nav = () => {
   const navMenus = {
     Home: "/home",
     Project: "/projects",
-    About: "about-us",
+    About: "/about-us",
     Contact: "/contact",
   };
 

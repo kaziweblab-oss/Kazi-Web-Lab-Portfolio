@@ -31,12 +31,15 @@ export const AdminLoginPage = () => {
     try {
       await login(email, pass);
 
-      const nextPath = location.state?.from?.pathname;
+      const from = location.state?.from;
 
-      navigate(
-        nextPath?.startsWith("/admin/") ? nextPath : "/admin/dashboard",
-        { replace: true },
-      );
+      const nextPath =
+        from?.pathname?.startsWith("/admin/") &&
+        from.pathname !== "/admin/login"
+          ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+          : "/admin/dashboard";
+
+      navigate(nextPath, { replace: true });
     } catch (loginError) {
       setError(
         loginError.response?.data?.message ||

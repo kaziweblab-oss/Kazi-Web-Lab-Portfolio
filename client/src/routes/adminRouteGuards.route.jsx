@@ -30,13 +30,21 @@ export const AdminEntryRoute = () => {
 
 export const AdminLoginRoute = () => {
   const { status } = useAdminAuth();
+  const location = useLocation();
 
   if (status === "checking" || status === "error") {
     return <AuthStatusMessage />;
   }
 
   if (status === "authenticated") {
-    return <Navigate to="/admin/dashboard" replace />;
+    const form = location.state?.from;
+
+    const nextPath =
+      form?.pathname?.startsWith("/admin/") && from.pathname !== "/admin/login"
+        ? `${from.pathname}${from.search || ""}${from.hash || ""}`
+        : "/admin/dashboard";
+
+    return <Navigate to={nextPath} replace />;
   }
   return <AdminLoginPage />;
 };

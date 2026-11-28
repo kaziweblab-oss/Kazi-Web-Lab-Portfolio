@@ -7,14 +7,18 @@ import { HomePage } from "../views/pages/public/home.page";
 import { ProjectPage } from "../views/pages/public/projects.page";
 import { ContactPage } from "../views/pages/public/contact.page";
 import HireMe from "../views/pages/public/hire.page";
-import { AdminLoginPage } from "../views/pages/admin/adminLogin.page";
 import {
   AdminEntryRoute,
   AdminLoginRoute,
   RequireAdmin,
 } from "./adminRouteGuards.route";
-import { AdminPage } from "../views/pages/admin/admine.page";
 import { AdminLayout } from "../views/layouts/admin/admin.layout";
+import { AdminDashboard } from "../views/pages/admin/Dashboard";
+import AboutUsManagement from "../views/pages/admin/AboutUsManagement.page";
+import ProjectsManagementPage from "../views/pages/admin/ProjectsManagement.page";
+import ContactManagementPage from "../views/pages/admin/ContactManagement.page";
+import SettingPage from "../views/pages/admin/Setting.page";
+import ProfilePage from "../views/pages/admin/Profile.page";
 
 export const Router = () => {
   return (
@@ -40,7 +44,21 @@ export const Router = () => {
           <Route path="/admin/login" element={<AdminLoginRoute />} />
 
           <Route element={<RequireAdmin />}>
-            <Route path="/admin/dashboard" element={<AdminPage />} />
+            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route
+              path="/admin/about-us-management"
+              element={<AboutUsManagement />}
+            />
+            <Route
+              path="/admin/projects-management"
+              element={<ProjectsManagementPage />}
+            />
+            <Route
+              path="/admin/contact-management"
+              element={<ContactManagementPage />}
+            />
+            <Route path="/admin/setting" element={<SettingPage />} />
+            <Route path="/admin/profile" element={<ProfilePage />} />
           </Route>
         </Route>
 

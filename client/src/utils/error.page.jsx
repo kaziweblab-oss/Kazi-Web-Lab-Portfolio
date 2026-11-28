@@ -1,9 +1,7 @@
 export const ErrorPage = () => {
   return (
-    <>
-      <div>
-        <h2>Welcome to Error Page.</h2>
-      </div>
-    </>
+    <div className="flex min-h-screen w-full justify-center items-center bg-gray-900 text-white text-xl ">
+      <h2>404 Page Not Found !!!</h2>
+    </div>
   );
 };
