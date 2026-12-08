@@ -1,7 +1,11 @@
+import { RecentProject } from "../../components/recentProject.section";
+import { Technologies } from "../../components/technology.section";
+
 export const AdminDashboard = () => {
   return (
-    <section>
-      <h2>Welcome to Admin Page.</h2>
+    <section className="p-[40px_20px] flex flex-col gap-15 ">
+      <Technologies />
+      <RecentProject />
     </section>
   );
 };

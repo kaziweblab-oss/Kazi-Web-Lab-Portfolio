@@ -1,5 +1,3 @@
-next create compleate admin footer section
+next admine er project page er script and action gulo compleate korte hobe
 
-then set admin Log-out btn
-
-then compleate admine pages
+thent proti ta pulic page admin er jonno modify korte hobe

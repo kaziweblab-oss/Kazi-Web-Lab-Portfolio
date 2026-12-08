@@ -4,10 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { SearchBar } from "../../components/project/searchBar";
 import { useEffect } from "react";
 import { getProjectsData } from "../../../store/slices/projectSlice";
-import LoadingSpinner from "../../../utils/loadingSpinner";
-import ProjectCard from "../../components/projectCard";
+import { ProjectCard } from "../../components/projectCard";
+import { LoadingSpinner } from "../../../utils/loadingSpinner";
 
-export const ProjectPage = () => {
+export const ProjectsPage = () => {
   const {
     data: projects,
     loading,

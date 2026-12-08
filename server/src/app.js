@@ -6,7 +6,7 @@ export const app = express();
 const clientOrigin = process.env.CLIENT_URL;
 
 if (!clientOrigin) {
-  throw new Error("CLIENT_URL env variable are Required.");
+  throw new Error("CLIENT_URL env variable is required.");
 }
 
 /*-----------------------

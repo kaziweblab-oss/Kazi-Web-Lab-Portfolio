@@ -5,13 +5,18 @@ import { FaGlobe } from "react-icons/fa";
 
 //import dynamic icons
 import * as FaIcons from "react-icons/fa";
+import { BiSolidEdit } from "react-icons/bi";
 
-import { getTechnologiesData } from "../../../store/slices/technologiesSlice";
-import LoadingSpinner from "../../../utils/loadingSpinner";
-import { SectionTitle } from "../sectionTitle";
+import { getTechnologiesData } from "../../store/slices/technologiesSlice";
+import { useLocation, useNavigate } from "react-router-dom";
+import { SectionTitle } from "./sectionTitle";
+import { LoadingSpinner } from "../../utils/loadingSpinner";
 
-function HomeTechnologies() {
+export const Technologies = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const pathName = location.pathname;
 
   const getDynamicIcon = (name) => {
     if (!name) return <FaGlobe />;
@@ -74,7 +79,22 @@ function HomeTechnologies() {
           left-1/2 -translate-x-1/2 -bottom-1.5 "
         />
       </h2> */}
-      <SectionTitle title="Technologies I used" />
+      <div className="flex w-full justify-between ">
+        <div className="w-full flex justify-center items-center ">
+          <SectionTitle title="Technology I Used" />
+        </div>
+        {pathName.split("/").includes("admin") && (
+          <button
+            className="flex gap-1 justify-center items-center right-0 text-sm w-20 py-1 px-2 border-cyan-500/50 hover:border-cyan-400
+              rounded-full text-cyan-400 hover:text-cyan-200 cursor-pointer  bg-cyan-950/40 border
+              hover:bg-cyan-900/60 hover:scale-105 transition-all duration-300 group "
+            onClick={() => navigate("/admin/profile#technologies")}
+          >
+            <BiSolidEdit className="group-hover:scale-[1.2] transition-all duration-300 ease-in-out group-hover:text-white " />{" "}
+            Edit
+          </button>
+        )}
+      </div>
 
       {loading && <LoadingSpinner />}
       {error && <p className="text-xl text-red-600 ">{error}</p>}
@@ -115,6 +135,4 @@ function HomeTechnologies() {
         )}
     </div>
   );
-}
-
-export default HomeTechnologies;
+};

@@ -4,7 +4,7 @@ import { IoLocation } from "react-icons/io5";
 import { TbLocationFilled, TbMailFilled } from "react-icons/tb";
 import { FiSend } from "react-icons/fi";
 
-function GetInTouchSection() {
+export const GetInTouchSection = () => {
   const FORMSPREE_ENDPOINT = import.meta.env.VITE_FORMSPREE_ENDPOINT;
   return (
     <div className="flex flex-col gap-10 text-white ">
@@ -112,6 +112,4 @@ function GetInTouchSection() {
       </div>
     </div>
   );
-}
-
-export default GetInTouchSection;
+};

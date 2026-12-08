@@ -1,11 +1,9 @@
 import React from "react";
 
-function HireMe() {
+export const HireMe = () => {
   return (
     <div>
       <h2>Welcome to Hire Page.</h2>
     </div>
   );
-}
-
-export default HireMe;
+};

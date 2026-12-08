@@ -4,9 +4,8 @@ import { ErrorPage } from "../utils/error.page";
 import { MainLayout } from "../views/layouts/public/main.layout";
 import { AboutPage } from "../views/pages/public/about.page";
 import { HomePage } from "../views/pages/public/home.page";
-import { ProjectPage } from "../views/pages/public/projects.page";
+import { ProjectsPage } from "../views/pages/public/projects.page";
 import { ContactPage } from "../views/pages/public/contact.page";
-import HireMe from "../views/pages/public/hire.page";
 import {
   AdminEntryRoute,
   AdminLoginRoute,
@@ -14,11 +13,10 @@ import {
 } from "./adminRouteGuards.route";
 import { AdminLayout } from "../views/layouts/admin/admin.layout";
 import { AdminDashboard } from "../views/pages/admin/Dashboard";
-import AboutUsManagement from "../views/pages/admin/AboutUsManagement.page";
-import ProjectsManagementPage from "../views/pages/admin/ProjectsManagement.page";
-import ContactManagementPage from "../views/pages/admin/ContactManagement.page";
-import SettingPage from "../views/pages/admin/Setting.page";
-import ProfilePage from "../views/pages/admin/Profile.page";
+import { HireMe } from "../views/pages/public/hire.page";
+import { SettingPage } from "../views/pages/admin/Setting.page";
+import { ProfilePage } from "../views/pages/admin/Profile.page";
+import { ProjectPage } from "../views/components/project/project.Page";
 
 export const Router = () => {
   return (
@@ -31,7 +29,8 @@ export const Router = () => {
           <Route path="/" element={<HomePage />} />
           <Route path="/home" element={<HomePage />} />
           <Route path="/about-us" element={<AboutPage />} />
-          <Route path="/projects" element={<ProjectPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
+          <Route path="/project/:id" element={<ProjectPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/hire-me" element={<HireMe />} />
         </Route>
@@ -45,18 +44,13 @@ export const Router = () => {
 
           <Route element={<RequireAdmin />}>
             <Route path="/admin/dashboard" element={<AdminDashboard />} />
-            <Route
-              path="/admin/about-us-management"
-              element={<AboutUsManagement />}
-            />
+            <Route path="/admin/about-us-management" element={<AboutPage />} />
             <Route
               path="/admin/projects-management"
-              element={<ProjectsManagementPage />}
+              element={<ProjectsPage />}
             />
-            <Route
-              path="/admin/contact-management"
-              element={<ContactManagementPage />}
-            />
+            <Route path="/admin/project/:id" element={<ProjectPage />} />
+            <Route path="/admin/contact-management" element={<ContactPage />} />
             <Route path="/admin/setting" element={<SettingPage />} />
             <Route path="/admin/profile" element={<ProfilePage />} />
           </Route>

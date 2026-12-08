@@ -1,11 +1,18 @@
-import React from "react";
+import { useNavigate } from "react-router-dom";
 
-function AdminFooter() {
+export const AdminFooter = () => {
+  const navigate = useNavigate();
   return (
-    <div>
-      <h2>This is AdminFooter.</h2>
-    </div>
+    <footer className="p-4 ">
+      <p className="text-center font-bold  ">
+        <span
+          className="hover:cursor-pointer hover:text-blue-500 hover:underline "
+          onClick={() => navigate("/")}
+        >
+          Kazi Web Lab (KWL)
+        </span>{" "}
+        &copy; 2026. All right Reserved.
+      </p>
+    </footer>
   );
-}
-
-export default AdminFooter;
+};

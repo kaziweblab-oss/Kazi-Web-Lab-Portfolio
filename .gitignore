@@ -1,3 +1,5 @@
 .postman
 .vscode 
 ./work.md
+scripts
+./package.json

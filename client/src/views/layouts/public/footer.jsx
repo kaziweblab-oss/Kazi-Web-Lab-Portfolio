@@ -3,9 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { getContactsData } from "../../../store/slices/contactSlices";
 
-import LoadingSpinner from "../../../utils/loadingSpinner";
-import { SectionTitle } from "../../components/sectionTitle";
 import { Icon } from "../../components/icon";
+import { SectionTitle } from "../../components/sectionTitle";
+import { LoadingSpinner } from "../../../utils/loadingSpinner";
 
 export const Footer = () => {
   const navigate = useNavigate();

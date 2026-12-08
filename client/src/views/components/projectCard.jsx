@@ -1,18 +1,19 @@
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import projectThumb from "../../assets/project-1.png";
 import { textSlice } from "../../utils/textSlice";
 
-function ProjectCard({ project }) {
-  const { _id, name, desc, liveUrl, usedTools } = project;
+export const ProjectCard = ({ project }) => {
+  const { _id, name, desc, liveUrl, usedTools, thumbnail } = project;
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const pathName = location.pathname;
 
   return (
     <div className=" bg-[#1e293b] border rounded-lg border-[rgb(100,118,255,1)] w-full ">
       <div className="group transition-all duration-300 ease-in-out relative w-full h-50 overflow-hidden rounded-t-lg cursor-pointer ">
         <img
-          src={projectThumb}
+          src={thumbnail}
           alt="Project Thumbnail"
           className=" w-full h-full group-hover:scale-105 transition-transform duration-300 rounded-t-lg"
         />
@@ -27,8 +28,8 @@ function ProjectCard({ project }) {
             rel="noreferrer"
             aria-label={name}
             className="bg-white px-5 py-2.5 rounded-full text-sm font-bold
-                    translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100
-                    transition-all duration-300 delay-100 text-[#6a74ff] "
+              translate-y-4 group-hover:translate-y-0 opacity-0 group-hover:opacity-100
+              transition-all duration-300 delay-100 text-[#6a74ff] hover:underline "
           >
             View Live
           </a>
@@ -40,10 +41,12 @@ function ProjectCard({ project }) {
             <h3 className="text-white font-bold text-2xl ">{name}</h3>
             <button
               onClick={() => {
-                navigate(`/project/${_id}`);
+                pathName.split("/").includes("admin")
+                  ? navigate(`/admin/project/${_id}`)
+                  : navigate(`/project/${_id}`);
               }}
               className="text-white text-sm p-2 border rounded-lg cursor-pointer font-semibold
-                    transition-colors duration-300 bg-blue-600 hover:bg-blue-700 hover:text-blue-200 "
+                transition-colors duration-300 bg-blue-600 hover:bg-blue-700 hover:text-blue-200 "
             >
               Project Details
             </button>
@@ -68,6 +71,4 @@ function ProjectCard({ project }) {
       </div>
     </div>
   );
-}
-
-export default ProjectCard;
+};

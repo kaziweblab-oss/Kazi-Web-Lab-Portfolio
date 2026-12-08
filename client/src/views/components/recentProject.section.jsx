@@ -1,12 +1,12 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getProjectsData } from "../../../store/slices/projectSlice";
-import ProjectCard from "../projectCard";
-import LoadingSpinner from "../../../utils/loadingSpinner";
-import { useNavigate } from "react-router-dom";
-import { SectionTitle } from "../sectionTitle";
+import { getProjectsData } from "../../store/slices/projectSlice";
+import { useLocation, useNavigate } from "react-router-dom";
+import { SectionTitle } from "./sectionTitle";
+import { LoadingSpinner } from "../../utils/loadingSpinner";
+import { ProjectCard } from "./projectCard";
 
-function RecentProject() {
+export const RecentProject = () => {
   const {
     data: projects,
     loading,
@@ -14,6 +14,9 @@ function RecentProject() {
   } = useSelector((state) => state.projects);
 
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const pathName = location.pathname;
 
   const dispatch = useDispatch();
 
@@ -31,7 +34,9 @@ function RecentProject() {
           rounded-full text-cyan-400 hover:text-cyan-200 cursor-pointer  bg-cyan-950/40 border
           hover:bg-cyan-900/60 hover:scale-105 transition-all duration-300 "
           onClick={() => {
-            navigate("/projects");
+            pathName.split("/").includes("admin")
+              ? navigate("/admin/projects-management")
+              : navigate("/projects");
           }}
         >
           View All
@@ -56,6 +61,4 @@ function RecentProject() {
       )}
     </div>
   );
-}
-
-export default RecentProject;
+};

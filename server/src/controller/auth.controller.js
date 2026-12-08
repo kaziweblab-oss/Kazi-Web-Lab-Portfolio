@@ -219,3 +219,27 @@ export const resetAdmin = async (req, res) => {
     });
   }
 };
+
+// logout admin
+export const adminLogout = async (req, res) => {
+  try {
+    const isProduction = process.env.NODE_ENV === "production";
+
+    res.clearCookie("token", {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "none" : "lax",
+      path: "/",
+    });
+
+    res.status(200).json({
+      status: true,
+      message: "Log Out Successfully.",
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: false,
+      message: error.message,
+    });
+  }
+};

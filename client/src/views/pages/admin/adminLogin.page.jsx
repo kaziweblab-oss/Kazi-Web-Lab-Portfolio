@@ -182,7 +182,7 @@ export const AdminLoginPage = () => {
 
                 <button
                   type="button"
-                  className="text-cyan-400 hover:text-purple-400 transition-colors"
+                  className="text-cyan-400 hover:cursor-pointer hover:text-purple-400 transition-colors"
                 >
                   Forgot Password?
                 </button>
@@ -199,7 +199,7 @@ export const AdminLoginPage = () => {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full h-[52px] rounded-full flex items-center justify-center gap-3 text-white text-lg font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 hover:brightness-110 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all duration-300 disabled:opacity-50"
+                className="w-full h-[52px] rounded-full flex items-center justify-center gap-3 text-white text-lg font-bold bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 hover:brightness-110 hover:shadow-[0_0_25px_rgba(6,182,212,0.4)] transition-all duration-300 disabled:opacity-50 hover:cursor-pointer"
               >
                 <FaSignInAlt />
                 {loading ? "Logging in..." : "Sign in"}

@@ -29,8 +29,56 @@ export const getAllProject = async (req, res) => {
 
     res.status(200).json({
       status: true,
-      message: "Projects retrive Successfully.",
+      message: "Projects retrieve Successfully.",
       data: projects,
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: false,
+      message: error.message,
+    });
+  }
+};
+
+// get a individual project
+export const getProject = async (req, res) => {
+  try {
+    const params = req.params;
+
+    if (!params) {
+      res.status(400).json({
+        status: false,
+        message: "Request param cannot be empty for get a individual project.",
+      });
+    }
+
+    const { id } = params;
+
+    if (!id) {
+      return res.status(400).json({
+        status: false,
+        message: "Please provide a Project ID.",
+      });
+    }
+
+    if (!mongoose.isObjectIdOrHexString(id)) {
+      return res.status(400).json({
+        status: false,
+        message: "Please Provide a valid Project ID.",
+      });
+    }
+
+    const project = await Projects.findById(id);
+
+    if (!project) {
+      return res.status(404).json({
+        status: false,
+        message: "Project Not Found.",
+      });
+    }
+    return res.status(200).json({
+      data: project,
+      message: "Project retrieve successfully.",
     });
   } catch (error) {
     res.status(500).json({
@@ -134,7 +182,7 @@ export const deleteProject = async (req, res) => {
     if (!id) {
       return res.status(400).json({
         status: false,
-        message: "Please Provide a id for deleteing a Project.",
+        message: "Please Provide a id for deleting a Project.",
       });
     }
 

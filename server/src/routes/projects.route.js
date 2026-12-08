@@ -3,6 +3,7 @@ import {
   createProject,
   deleteProject,
   getAllProject,
+  getProject,
   getRecentProject,
   updateProject,
 } from "../controller/project.controller.js";
@@ -15,6 +16,7 @@ const router = express.Router();
 // public routes here
 router.get("/", getAllProject);
 router.get("/recent-projects", getRecentProject);
+router.get("/:id", getProject);
 
 // protected routes here
 router.post(

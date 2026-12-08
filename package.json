@@ -1,0 +1,9 @@
+{
+  "name": "kazi-web-lab-portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/tunnel.js --local",
+    "tunnel": "node scripts/tunnel.js"
+  }
+}

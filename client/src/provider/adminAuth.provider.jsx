@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { fetchAdmin, loginAdmin } from "../services/api";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { fetchAdmin, loginAdmin, logoutAdmin } from "../services/api";
 import { AdminAuthContext } from "../context/adminAuth.context";
 
 export const requestAdmin = async () => {
@@ -52,15 +52,27 @@ export const AdminAuthProvider = ({ children }) => {
     };
   }, []);
 
-  const login = async (email, pass) => {
+  const login = useCallback(async (email, pass) => {
     await loginAdmin(email, pass);
 
     const admin = await requestAdmin();
 
     setAuth({ status: "authenticated", admin, error: "" });
-  };
+  }, []);
 
-  const value = useMemo(() => ({ ...auth, login }), [auth]);
+  const logout = useCallback(async () => {
+    await logoutAdmin();
+
+    setAuth({
+      status: "unauthenticated",
+      admin: null,
+      error: "",
+    });
+  }, []);
+  const value = useMemo(
+    () => ({ ...auth, login, logout }),
+    [auth, login, logout],
+  );
 
   return (
     <AdminAuthContext.Provider value={value}>

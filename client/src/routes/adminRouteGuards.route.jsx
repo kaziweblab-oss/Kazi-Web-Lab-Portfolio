@@ -37,10 +37,10 @@ export const AdminLoginRoute = () => {
   }
 
   if (status === "authenticated") {
-    const form = location.state?.from;
+    const from = location.state?.from;
 
     const nextPath =
-      form?.pathname?.startsWith("/admin/") && from.pathname !== "/admin/login"
+      from?.pathname?.startsWith("/admin/") && from.pathname !== "/admin/login"
         ? `${from.pathname}${from.search || ""}${from.hash || ""}`
         : "/admin/dashboard";
 

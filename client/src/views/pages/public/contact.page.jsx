@@ -3,8 +3,8 @@ import { useEffect } from "react";
 
 import { ContactInfo } from "../../components/contact/contactInfo.section";
 import { getContactsData } from "../../../store/slices/contactSlices";
-import GetInTouchSection from "../../components/getInTouch.section";
-import LoadingSpinner from "../../../utils/loadingSpinner";
+import { LoadingSpinner } from "../../../utils/loadingSpinner";
+import { GetInTouchSection } from "../../components/getInTouch.section";
 
 export const ContactPage = () => {
   const dispatch = useDispatch();
