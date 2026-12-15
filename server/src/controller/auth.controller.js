@@ -42,16 +42,16 @@ export const updateAdmin = async (req, res) => {
 
     const { email, oldPass, newPass } = body;
 
-    const missingFields = [];
+    const missingfields = [];
 
-    if (!email) missingFields.push("Email");
-    if (!oldPass) missingFields.push("Old Password");
-    if (!newPass) missingFields.push("New Password");
+    if (!email) missingfields.push("Email");
+    if (!oldPass) missingfields.push("Old Password");
+    if (!newPass) missingfields.push("New Password");
 
-    if (missingFields.length > 0) {
+    if (missingfields.length > 0) {
       return res.status(400).json({
         status: false,
-        message: `Please provide ${missingFields.join(" and ")} fields value for update admin info. `,
+        message: `Please provide ${missingfields.join(" and ")} fields value for update admin info. `,
       });
     }
 
@@ -118,15 +118,15 @@ export const adminLogin = async (req, res) => {
 
     const { email, pass } = body;
 
-    const missingFields = [];
+    const missingfields = [];
 
-    if (!email) missingFields.push("Email");
-    if (!pass) missingFields.push("Password");
+    if (!email) missingfields.push("Email");
+    if (!pass) missingfields.push("Password");
 
-    if (missingFields.length > 0) {
+    if (missingfields.length > 0) {
       return res.status(400).json({
         status: false,
-        message: `Please provide ${missingFields.join(" and ")} fields data for login as admin.`,
+        message: `Please provide ${missingfields.join(" and ")} fields data for login as admin.`,
       });
     }
 

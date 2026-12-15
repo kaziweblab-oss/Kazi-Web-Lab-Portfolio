@@ -8,9 +8,14 @@ const AuthStatusMessage = () => {
   if (status === "checking") return <p>Checking Admin Session</p>;
 
   return (
-    <p role="alert" className="text-red-300 text-xl md:text-2xl lg:text-3xl">
-      Admin Session Checking Failed : {error}
-    </p>
+    <div className="flex h-[80vh] justify-center items-center ">
+      <p
+        role="alert"
+        className="text-center text-red-300 text-xl md:text-2xl lg:text-3xl"
+      >
+        Admin Session Checking Failed : {error}
+      </p>
+    </div>
   );
 };
 

@@ -1,10 +1,4 @@
-import ImageKit from "imagekit";
-
-const imageKit = new ImageKit({
-  publicKey: process.env.IMAGEKIT_PUBLIC_KEY,
-  privateKey: process.env.IMAGEKIT_PRIVATE_KEY,
-  urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT,
-});
+import { imageKit } from "../config/imageKit.js";
 
 export const uploadImageToImageKit = async (file, folderName) => {
   try {
@@ -16,7 +10,7 @@ export const uploadImageToImageKit = async (file, folderName) => {
       imageKit.upload(
         {
           file: file.buffer,
-          fileName: `${Date.now()}-${file.originalName}`,
+          fileName: `${Date.now()}-${file.originalname}`,
           folder: folderName,
         },
         (error, result) => {
@@ -30,7 +24,7 @@ export const uploadImageToImageKit = async (file, folderName) => {
   } catch (error) {
     const uploadError = new Error(`Image upload failed: ${error.message}`);
 
-    uploadError.statusCode || 500;
+    uploadError.statusCode = error.statusCode || 500;
 
     throw uploadError;
   }

@@ -14,6 +14,28 @@ export const fetchContacts = () => API.get("/api/contacts");
 // project api calling
 export const fetchProjects = () => API.get("/api/projects");
 export const fetchProject = (id) => API.get(`/api/projects/${id}`);
+export const updateProject = async (id, data) => {
+  try {
+    const response = await API.patch(`/api/projects/${id}`, data, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    });
+
+    return {
+      success: true,
+      message:
+        response.data?.message || "Project Details Updated Successfully.",
+      data: response.data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message:
+        error.response?.data?.message || "Failed to Update Project Details.",
+    };
+  }
+};
 
 // technologies api calling
 export const fetchTechnologies = () => API.get("/api/technologies");

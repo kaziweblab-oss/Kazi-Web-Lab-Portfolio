@@ -8,9 +8,9 @@ if (!DBURL) {
   throw new Error("DBURL env variable is Required.");
 }
 
-app.listen(PORT, async () => {
+app.listen(PORT,async () => {
   await connectDB(DBURL);
   console.log(
-    `Your server is Successfully Deployed`,
+    `Your server is Successfully Deploy and Running.`,
   );
 });

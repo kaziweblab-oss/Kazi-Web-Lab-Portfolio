@@ -1,3 +1,9 @@
-next admine er project page er script and action gulo compleate korte hobe
+next project page er je je component alada kore reuse korar moto oigulo alada korte hobe
+
+tarpore project delete korar somoy imagekit theke oi projec er image delete korte hobe
 
 thent proti ta pulic page admin er jonno modify korte hobe
+
+/---------------------------------------------------
+    Please Edit server/src/server.js before deploy  
+---------------------------------------------------/

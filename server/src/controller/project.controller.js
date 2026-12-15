@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import { Projects } from "../models/projects.model.js";
 // import { imageKit } from "../config/imageKit.js";
 import { uploadImageToImageKit } from "../utils/uploadImage.js";
+import { imageKit } from "../config/imageKit.js";
+
 
 //get Recent Project
 export const getRecentProject = async (req, res) => {
@@ -11,7 +13,7 @@ export const getRecentProject = async (req, res) => {
 
     res.status(200).json({
       status: true,
-      message: "Project retrive Successful.",
+      message: "Project retrieve Successful.",
       data: recentProjects,
     });
   } catch (error) {
@@ -103,25 +105,25 @@ export const createProject = async (req, res) => {
     const { name, desc, usedTools, liveUrl, gitLink } = body;
     const uploadFile = req.file;
 
-    const missingFiled = [];
+    const missingfield = [];
 
-    if (!name) missingFiled.push("Project Name");
-    if (!desc) missingFiled.push("Project Description");
-    if (!usedTools || usedTools.length === 0) missingFiled.push("Used Tools");
-    if (!liveUrl) missingFiled.push("Live Url");
-    if (!uploadFile) missingFiled.push("Thumbnail");
+    if (!name) missingfield.push("Project Name");
+    if (!desc) missingfield.push("Project Description");
+    if (!usedTools || usedTools.length === 0) missingfield.push("Used Tools");
+    if (!liveUrl) missingfield.push("Live Url");
+    if (!uploadFile) missingfield.push("Thumbnail");
 
     if (!Array.isArray(usedTools)) {
       return res.status(400).json({
         status: false,
-        message: "Used Tools filed must be a Array.",
+        message: "Used Tools field must be a Array.",
       });
     }
 
-    if (missingFiled.length > 0) {
+    if (missingfield.length > 0) {
       return res.status(400).json({
         status: false,
-        message: `${missingFiled.join(", ")} cannot be Empty for creating a project.`,
+        message: `${missingfield.join(", ")} cannot be Empty for creating a project.`,
       });
     }
 
@@ -218,7 +220,7 @@ export const deleteProject = async (req, res) => {
 // update a project
 export const updateProject = async (req, res) => {
   try {
-    const id = req.params.id;
+    const { id } = req.params;
 
     if (!id) {
       return res.status(400).json({
@@ -235,37 +237,6 @@ export const updateProject = async (req, res) => {
       });
     }
 
-    const body = req.body;
-
-    if (body === undefined || !body) {
-      return res.status(400).json({
-        status: false,
-        message:
-          "Request body cannot be empty or undefined for updating a Project.",
-      });
-    }
-
-    const { name, desc, usedTools, liveUrl, gitLink } = body;
-
-    const uploadFile = req.file;
-
-    const updatedData = [];
-
-    if (!name && !desc && !usedTools && !liveUrl && !gitLink && !uploadFile) {
-      return res.status(400).json({
-        status: false,
-        message:
-          "No updated Data found. Please provide updated data for Update a Project details.",
-      });
-    }
-
-    if (name) updatedData.push("Name");
-    if (desc) updatedData.push("Description");
-    if (usedTools) updatedData.push("Used Tools");
-    if (liveUrl) updatedData.push("Live Url");
-    if (gitLink) updatedData.push("Git Link");
-    if (uploadFile) updatedData.push("Thumbnail");
-
     const oldProject = await Projects.findById(id);
 
     if (!oldProject) {
@@ -275,57 +246,168 @@ export const updateProject = async (req, res) => {
       });
     }
 
-    const thumbnail = await uploadImageToImageKit(
-      uploadFile,
-      "/portfolio-projects",
-    );
+    const body = req.body ?? {};
 
-    const conflictFields = [];
-    if ("name" in body && name === oldProject.name) {
-      conflictFields.push("Name");
-    }
+    const updates = {};
 
-    if ("desc" in body && desc === oldProject.desc) {
-      conflictFields.push("Description");
-    }
-
-    if ("usedTools" in body) {
-      const sameTools =
-        Array.isArray(usedTools) &&
-        usedTools.length === oldProject.usedTools.length &&
-        usedTools.every((tool, index) => tool === oldProject.usedTools[index]);
-
-      if (sameTools) conflictFields.push("Used Tools");
-    }
-
-    if ("liveUrl" in body && liveUrl === oldProject.liveUrl) {
-      conflictFields.push("Live Url");
-    }
-
-    if ("gitLink" in body && gitLink === oldProject.gitLink) {
-      conflictFields.push("Git Link");
-    }
-
-    if (thumbnail === oldProject.thumbnail) {
-      conflictFields.push("Thumbnail");
-    }
-
-    if (conflictFields.length > 0) {
-      return res.status(401).json({
+    if (Object.keys(body).length === 0 && !req.file) {
+      return res.status(400).json({
         status: false,
-        message: `Project ${conflictFields.join(", ")} cannot be same as old.`,
+        message:
+          "Request body cannot be empty or undefined for updating a Project.",
+      });
+    }
+
+    for (const field of ["name", "desc", "liveUrl", "gitLink"]) {
+      if (!Object.prototype.hasOwnProperty.call(body, field)) continue;
+
+      if (typeof body[field] !== "string") {
+        return res.status(400).json({
+          status: false,
+          message: `${field} must be a string.`,
+        });
+      }
+
+      const value = body[field].trim();
+
+      if (["name", "desc", "liveUrl"].includes(field) && !value) {
+        return res.status(400).json({
+          status: false,
+          message: `${field} cannot be empty.`,
+        });
+      }
+
+      updates[field] = value;
+    }
+
+    if (Object.prototype.hasOwnProperty.call(body, "usedTools")) {
+      let usedTools = body.usedTools;
+
+      if (typeof usedTools === "string") {
+        try {
+          usedTools = JSON.parse(usedTools);
+        } catch {
+          return res.status(400).json({
+            status: false,
+            message: "Used Tools must be a valid JSON Array.",
+          });
+        }
+      }
+
+      if (
+        !Array.isArray(usedTools) ||
+        usedTools.some((tool) => typeof tool !== "string")
+      ) {
+        return res.status(400).json({
+          status: false,
+          message: "Used Tools must be an array of strings.",
+        });
+      }
+
+      updates.usedTools = usedTools.map((tool) => tool.trim()).filter(Boolean);
+
+      if (updates.usedTools.length === 0) {
+        return res.status(400).json({
+          status: false,
+          message: "Used Tools cannot be empty.",
+        });
+      }
+    }
+
+    const changedData = {};
+
+    for (const [filed, value] of Object.entries(updates)) {
+      const oldValue = oldProject[filed];
+
+      const isSame = Array.isArray(value)
+        ? value.length === oldValue.length &&
+          value.every((tool, index) => tool === oldValue[index])
+        : value === oldValue;
+
+      if (!isSame) changedData[filed] = value;
+    }
+
+    if (
+      changedData.name &&
+      (await Projects.findOne({
+        name: changedData.name,
+        _id: { $ne: id },
+      }))
+    ) {
+      return res.status(409).json({
+        status: false,
+        message: "Project Name already exists",
+      });
+    }
+
+    if (
+      changedData.liveUrl &&
+      (await Projects.findOne({
+        liveUrl: changedData.liveUrl,
+        _id: { $ne: id },
+      }))
+    ) {
+      return res.status(409).json({
+        status: false,
+        message: "Live Url already exists.",
+      });
+    }
+
+    const uploadFile = req.file;
+
+    if (!uploadFile && Object.keys(changedData).length === 0) {
+      return res.status(400).json({
+        status: false,
+        message: "No changed data found.",
+      });
+    }
+
+    let deleteMessage = "";
+
+    try {
+      if (uploadFile) {
+        changedData.thumbnail = await uploadImageToImageKit(
+          uploadFile,
+          "/portfolio-projects",
+        );
+
+        if (oldProject.thumbnail) {
+          try {
+            const oldThumbnail = oldProject.thumbnail
+              .split("/")
+              .pop()
+              .split("?")[0];
+
+            const oldImage = await imageKit.listFiles({
+              searchQuery: `name = "${oldThumbnail}"`,
+            });
+
+            if (oldImage.length > 0) {
+              await imageKit.deleteFile(oldImage[0].fileId);
+            }
+          } catch (error) {
+            deleteMessage = error.message;
+          }
+        }
+      }
+    } catch (error) {
+      return res.status(500).json({
+        status: false,
+        message: "image upload failed.",
       });
     }
 
     await Projects.findByIdAndUpdate(
       id,
-      { $set: body },
-      { runValidators: true },
+      { $set: changedData },
+      { new: true, runValidators: true },
     );
 
     res.status(200).json({
       status: true,
-      message: `${oldProject.name} Project is Successfully Updated with ${updatedData.join(", ")} this fields`,
+      message: `${oldProject.name} Project is Successfully Updated with 
+      ${Object.keys(changedData).join(", ")} fields.`,
+      ...(deleteMessage && { deleteMessage }),
     });
   } catch (error) {
     res.status(500).json({
