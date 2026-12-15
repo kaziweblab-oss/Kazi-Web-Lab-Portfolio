@@ -201,7 +201,6 @@ export const ProjectPage = () => {
   return (
     <div className="flex relative flex-col gap-5 ">
       {/* {console.log(project)} */}
-      {console.log(isUpdating)}
       <div className="text-xl flex justify-between ">
         <button
           className="flex gap-2 items-center hover:cursor-pointer hover:text-red-300 border-1
