@@ -1,6 +1,6 @@
 import KTHImage from "../../../assets/KTH-portfolio-image.png";
 import { useNavigate } from "react-router-dom";
-import { Typewriter } from "../typeWriter";
+import { Typewriter } from "../common/typeWriter";
 
 export const HomeHero = () => {
   const skills = [

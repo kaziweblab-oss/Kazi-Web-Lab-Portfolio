@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ContactInfo } from "../../components/contact/contactInfo.section";
 import { getContactsData } from "../../../store/slices/contactSlices";
 import { LoadingSpinner } from "../../../utils/loadingSpinner";
-import { GetInTouchSection } from "../../components/getInTouch.section";
+import { GetInTouchSection } from "../../components/common/getInTouch.section";
 
 export const ContactPage = () => {
   const dispatch = useDispatch();

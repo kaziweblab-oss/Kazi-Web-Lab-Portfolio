@@ -1,5 +1,5 @@
 import KTHImage from "../../../assets/KTH-portfolio-image.png";
-import { SectionTitle } from "../sectionTitle";
+import { SectionTitle } from "../common/sectionTitle";
 
 export const AboutHero = () => {
   return (

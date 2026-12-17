@@ -1,4 +1,4 @@
-import { SectionTitle } from "../sectionTitle";
+import { SectionTitle } from "../common/sectionTitle";
 
 export const MyPhilosophy = () => {
   return (

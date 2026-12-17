@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router-dom";
 
-import { SectionTitle } from "../sectionTitle";
+import { SectionTitle } from "../common/sectionTitle";
 
 import { FaLightbulb, FaRocket, FaUser } from "react-icons/fa";
 

@@ -1,7 +1,7 @@
 import { LuMessageCircle, LuMessageCircleMore } from "react-icons/lu";
-import { Icon } from "../icon";
+import { Icon } from "../common/icon";
 import { textSlice } from "../../../utils/textSlice";
-import { SectionTitle } from "../sectionTitle";
+import { SectionTitle } from "../common/sectionTitle";
 
 export const ContactInfo = ({ socials, contacts }) => {
   return (

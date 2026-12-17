@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { useEffect } from "react";
 import { getContactsData } from "../../../store/slices/contactSlices";
 
-import { Icon } from "../../components/icon";
-import { SectionTitle } from "../../components/sectionTitle";
+import { Icon } from "../../components/common/icon";
+import { SectionTitle } from "../../components/common/sectionTitle";
 import { LoadingSpinner } from "../../../utils/loadingSpinner";
 
 export const Footer = () => {

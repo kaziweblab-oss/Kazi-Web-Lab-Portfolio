@@ -1,10 +1,10 @@
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import { SearchBar } from "../../components/project/searchBar";
+import { SearchBar } from "../../components/common/searchBar";
 import { useEffect } from "react";
 import { getProjectsData } from "../../../store/slices/projectSlice";
-import { ProjectCard } from "../../components/projectCard";
+import { ProjectCard } from "../../components/common/projectCard";
 import { LoadingSpinner } from "../../../utils/loadingSpinner";
 
 export const ProjectsPage = () => {
