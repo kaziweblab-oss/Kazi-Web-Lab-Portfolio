@@ -1,5 +1,5 @@
 import { FaGlobe } from "react-icons/fa";
-import { contacts, socials } from "../../constant/icon.coonstant";
+import { contacts, socials } from "../../../constant/icon.coonstant";
 
 export const Icon = ({ name, path }) => {
   let matchedIcon = contacts.find((contact) => {

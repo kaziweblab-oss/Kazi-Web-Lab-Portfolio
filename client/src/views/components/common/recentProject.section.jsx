@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { getProjectsData } from "../../store/slices/projectSlice";
+import { getProjectsData } from "../../../store/slices/projectSlice";
 import { useLocation, useNavigate } from "react-router-dom";
 import { SectionTitle } from "./sectionTitle";
-import { LoadingSpinner } from "../../utils/loadingSpinner";
+import { LoadingSpinner } from "../../../utils/loadingSpinner";
 import { ProjectCard } from "./projectCard";
 
 export const RecentProject = () => {

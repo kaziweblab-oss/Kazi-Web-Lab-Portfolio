@@ -7,10 +7,10 @@ import { FaGlobe } from "react-icons/fa";
 import * as FaIcons from "react-icons/fa";
 import { BiSolidEdit } from "react-icons/bi";
 
-import { getTechnologiesData } from "../../store/slices/technologiesSlice";
+import { getTechnologiesData } from "../../../store/slices/technologiesSlice";
 import { useLocation, useNavigate } from "react-router-dom";
 import { SectionTitle } from "./sectionTitle";
-import { LoadingSpinner } from "../../utils/loadingSpinner";
+import { LoadingSpinner } from "../../../utils/loadingSpinner";
 
 export const Technologies = () => {
   const dispatch = useDispatch();

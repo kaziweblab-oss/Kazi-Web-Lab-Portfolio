@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 
-import { textSlice } from "../../utils/textSlice";
+import { textSlice } from "../../../utils/textSlice";
 
 export const ProjectCard = ({ project }) => {
   const { _id, name, desc, liveUrl, usedTools, thumbnail } = project;
