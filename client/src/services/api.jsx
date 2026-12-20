@@ -47,3 +47,10 @@ export const loginAdmin = (email, pass) =>
   API.post("/api/admin", { email, pass });
 
 export const logoutAdmin = () => API.post("/api/admin/logout");
+
+const DEVTOOLAPI = axios.create({
+  baseURL: "https://raw.githubusercontent.com",
+});
+// fetch all dev tools
+export const fetchAllDevTools = () =>
+  DEVTOOLAPI.get("/devicons/devicon/master/devicon.json");

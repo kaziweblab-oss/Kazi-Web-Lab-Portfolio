@@ -6,17 +6,34 @@ import { FaGlobe } from "react-icons/fa";
 //import dynamic icons
 import * as FaIcons from "react-icons/fa";
 import { BiSolidEdit } from "react-icons/bi";
+import { MdAdd } from "react-icons/md";
 
 import { getTechnologiesData } from "../../../store/slices/technologiesSlice";
 import { useLocation, useNavigate } from "react-router-dom";
-import { SectionTitle } from "./sectionTitle";
+import { SectionTitle } from "../common/sectionTitle";
 import { LoadingSpinner } from "../../../utils/loadingSpinner";
+import {
+  setAdmin,
+  setEditMode,
+  setTechWindow,
+} from "../../../hooks/useTechSection";
+import { getAllDevTools } from "../../../store/slices/allDevToolsSlice";
+import { AddTechWindow } from "./details/addTechnologiesWindow";
 
-export const Technologies = () => {
+export const TechnologiesSection = () => {
+  const {
+    isEditMode,
+    isAdmin,
+    technologies,
+    isLoading,
+    isUpdating,
+    technologiesError,
+    isTechWindow,
+  } = useSelector((state) => state.techDetails);
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const location = useLocation();
-  const pathName = location.pathname;
+  const { pathname, hash } = useLocation();
 
   const getDynamicIcon = (name) => {
     if (!name) return <FaGlobe />;
@@ -58,37 +75,36 @@ export const Technologies = () => {
     );
   };
 
-  const {
-    data: technologies,
-    loading,
-    error,
-  } = useSelector((state) => state.technologies);
   useEffect(() => {
+    if (pathname.split("/").includes("admin")) {
+      dispatch(setAdmin(true));
+    }
+
     dispatch(getTechnologiesData());
-  }, [dispatch]);
+  }, [dispatch, isEditMode]);
 
   /*-------------
    Start Ui Here 
    -------------*/
   return (
     <div className="text-white flex flex-col gap-5 justify-center items-center ">
-      {/* <h2 className="relative text-2xl font-bold inline-block ">
-        
-        <span
-          className="absolute w-70 h-[0.15rem] bg-[linear-gradient(90deg,transparent,rgb(100,118,255),transparent)]
-          left-1/2 -translate-x-1/2 -bottom-1.5 "
-        />
-      </h2> */}
       <div className="flex w-full justify-between ">
         <div className="w-full flex justify-center items-center ">
           <SectionTitle title="Technology I Used" />
         </div>
-        {pathName.split("/").includes("admin") && (
+        {isAdmin && (
           <button
             className="flex gap-1 justify-center items-center right-0 text-sm w-20 py-1 px-2 border-cyan-500/50 hover:border-cyan-400
               rounded-full text-cyan-400 hover:text-cyan-200 cursor-pointer  bg-cyan-950/40 border
               hover:bg-cyan-900/60 hover:scale-105 transition-all duration-300 group "
-            onClick={() => navigate("/admin/profile#technologies")}
+            onClick={() => {
+              if (pathname !== "/admin/profile") {
+                navigate("/admin/profile#technologies");
+                dispatch(setEditMode(true));
+              } else {
+                dispatch(setEditMode(!isEditMode));
+              }
+            }}
           >
             <BiSolidEdit className="group-hover:scale-[1.2] transition-all duration-300 ease-in-out group-hover:text-white " />{" "}
             Edit
@@ -96,21 +112,23 @@ export const Technologies = () => {
         )}
       </div>
 
-      {loading && <LoadingSpinner />}
-      {error && <p className="text-xl text-red-600 ">{error}</p>}
-      {!error && !technologies.status && (
+      {isLoading && <LoadingSpinner />}
+      {technologiesError && (
+        <p className="text-xl text-red-600 ">{technologiesError}</p>
+      )}
+      {!technologiesError && technologies.length === 0 && (
         <p className="text-center text-red-200 text-lg ">
           Somethings Went Wrong.
         </p>
       )}
-      {technologies.status && technologies?.data?.length === 0 && (
+      {technologies.length === 0 && (
         <p className="text-center text-red-200 text-xl">
           No technologies found.
         </p>
       )}
-      {technologies?.status && technologies?.data?.[0]?.technologies && (
+      {technologies !== 0 && (
         <div className="flex flex-wrap items-center gap-10 justify-center py-10">
-          {technologies?.data?.[0]?.technologies?.map((tech, index) => {
+          {technologies.map((tech, index) => {
             return (
               <div
                 key={index}
@@ -126,13 +144,26 @@ export const Technologies = () => {
               </div>
             );
           })}
+          {isEditMode && (
+            <div
+              onClick={() => {
+                dispatch(setTechWindow(true));
+                document.body.style.overflowY = "hidden";
+              }}
+              className="group p-8 w-40 h-35 flex justify-center items-center 
+                bg-[rgba(30,41,59,0.5)] border border-[rgb(100,118,255,0.1)]
+                rounded-2xl cursor-pointer transition-all duration-300 ease-in-out
+                hover:scale-110 hover:-translate-y-2 hover:border-[#6476ff] 
+                hover:shadow-[0_10px_30px_rgb(100,118,255,0.2)] hover:bg-[rgb(100,118,255,0.05)] "
+            >
+              <span className="text-4xl md:text-5xl   ">
+                <MdAdd />
+              </span>
+            </div>
+          )}
+          {isTechWindow && <AddTechWindow />}
         </div>
       )}
-      {technologies?.status &&
-        technologies?.data?.[0] &&
-        technologies.data[0].length === 0 && (
-          <p className="text-red-200 text-xl text-lg">No Technologies found.</p>
-        )}
     </div>
   );
 };

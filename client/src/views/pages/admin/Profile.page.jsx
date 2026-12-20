@@ -1,9 +1,9 @@
-import React from "react";
+import { TechnologiesSection } from "../../components/technology/technology.section";
 
 export const ProfilePage = () => {
   return (
     <div>
-      <h2>Welcome to ProfilePage.</h2>
+      <TechnologiesSection />
     </div>
   );
 };

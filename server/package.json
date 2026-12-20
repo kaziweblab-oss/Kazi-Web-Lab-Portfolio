@@ -6,7 +6,8 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "nodemon --env-file=.env.local src/server.js",
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "build": "node --check src/server.js"
   },
   "keywords": [],
   "author": "",
