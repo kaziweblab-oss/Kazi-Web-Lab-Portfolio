@@ -3,11 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { TiArrowBack } from "react-icons/ti";
 import { BiSolidEdit } from "react-icons/bi";
 import { RxCross1 } from "react-icons/rx";
-import {
-  setEditMode,
-  
-} from "../../../../hooks/useProjectDetails";
+import { setEditMode } from "../../../../hooks/useProjectDetails";
 import { useNavigate } from "react-router-dom";
+import { EditBtn } from "../../common/editBtn";
 
 export const ProjectHeader = () => {
   const { isEditMode, isAdmin } = useSelector((state) => state.projectDetails);
@@ -33,15 +31,14 @@ export const ProjectHeader = () => {
         Back
       </button>
       {isAdmin && (
-        <button
-          className={`flex gap-2 items-center  border p-2 rounded-lg
-              cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-sm
-              hover:shadow-cyan-300/50 ${isEditMode ? "text-red-500 " : "text-cyan-500 "} `}
-          onClick={() => dispatch(setEditMode(!isEditMode))}
+        <div
+          onClick={() => {
+            dispatch(setEditMode(!isEditMode));
+            console.log("clicked");
+          }}
         >
-          <span> {isEditMode ? <RxCross1 /> : <BiSolidEdit />}</span>
-          <p>{isEditMode ? "Cancel" : "Edit"}</p>
-        </button>
+          <EditBtn isEditMode={isEditMode} />
+        </div>
       )}
     </div>
   );

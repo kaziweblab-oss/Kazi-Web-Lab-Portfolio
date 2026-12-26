@@ -12,10 +12,10 @@ import { LuSearchX } from "react-icons/lu";
 import { BiErrorCircle } from "react-icons/bi";
 
 import { TechIcon } from "../../../../utils/techIcon";
-import { setTechWindow } from "../../../../hooks/useTechSection";
+import { addTechnology, setTechWindow } from "../../../../hooks/useTechSection";
 import { LoadingSpinner } from "../../../../utils/loadingSpinner";
 
-export const AddTechWindow = () => {
+export const AddTechWindow = ({ allTechnologies }) => {
   const [isSearch, setIsSearch] = useState(false);
   const [searchValue, setSearchValue] = useState("");
 
@@ -27,7 +27,11 @@ export const AddTechWindow = () => {
     setSearchValue(e.target.value);
   };
 
-  const filteredTools = data?.filter((tool) => {
+  const allDevTools = data.filter((tool) => {
+    return !allTechnologies.some((technology) => technology.name === tool.name);
+  });
+
+  const filteredTools = allDevTools.filter((tool) => {
     const query = searchValue.toLowerCase().trim();
     const matchName = tool.name.toLowerCase().includes(query);
     const matchAltName = tool.altNames?.some((alt) => {
@@ -42,8 +46,13 @@ export const AddTechWindow = () => {
   };
 
   useEffect(() => {
-    dispatch(getAllDevTools());
-  }, []);
+    if (searchValue.trim() !== "" && filteredTools?.length === 0) {
+      setSearchValue("");
+    }
+    if (!data || data.length === 0) {
+      dispatch(getAllDevTools());
+    }
+  }, [filteredTools?.length]);
   return (
     <div
       className="fixed inset-0 flex h-screen w-full justify-center items-center
@@ -109,6 +118,11 @@ export const AddTechWindow = () => {
                     return (
                       <div
                         key={tool.name}
+                        onClick={() =>
+                          dispatch(
+                            addTechnology({ name: tool.name, icon: iconUrl }),
+                          )
+                        }
                         className="flex flex-col justify-center items-center gap-1 cursor-pointer hover:scale-103 "
                       >
                         <TechIcon iconUrl={iconUrl} name={tool.name} />

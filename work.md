@@ -1,3 +1,9 @@
+next kicu bug fix korte hobe eksathe something wrong and data not found show kora
+
+tar pore project page er search bar setup korte hobe
+
+tar pore about page ,contact page, user page , profile page etc compleate korte hobe
+
 next technoloy.section.jsx a tech remove handel korte hobe
 
 tar pore database a technology er array edit kore ['name']===> ['name','iconUrl'] eirokom korte hobe

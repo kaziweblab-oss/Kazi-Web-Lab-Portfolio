@@ -10,6 +10,8 @@ export const techDetailsSlice = createSlice({
     isTechWindow: false,
     technologiesError: null,
     technologies: [],
+    addTechnologies: [],
+    removeTechnologies: [],
   },
   reducers: {
     setEditMode: (state, action) => {
@@ -21,19 +23,33 @@ export const techDetailsSlice = createSlice({
     setAdmin: (state, action) => {
       state.isAdmin = action.payload;
     },
-    addTechnologies: (state, action) => {
-      const { technology } = action.payload;
+    addTechnology: (state, action) => {
+      const { name, icon } = action.payload;
+      const technology = {
+        name,
+        icon,
+      };
       if (!state.technologies.includes(technology)) {
-        state.technologies.push(technology);
+        state.addTechnologies.push(technology);
       }
     },
-    removeTechnologies: (state, action) => {
-      const { technologies } = action.payload;
-      if (state.technologies.includes(technologies)) {
-        state.technologies = state.technologies.filter(
-          (technology) => technology !== technologies,
+    removeTechnology: (state, action) => {
+      const technology = action.payload;
+      if (
+        state.technologies.some((tech) => tech.name === technology) &&
+        !state.removeTechnologies.includes(technology)
+      ) {
+        state.removeTechnologies.push(technology);
+      }
+      if (state.addTechnologies.some((tech) => tech.name === technology)) {
+        state.addTechnologies = state.addTechnologies.filter(
+          (tech) => tech.name !== technology,
         );
       }
+    },
+    resetTechUpdate: (state) => {
+      state.addTechnologies = [];
+      state.removeTechnologies = [];
     },
     setUpdating: (state, action) => {
       state.isUpdating = action.payload;
@@ -63,10 +79,11 @@ export const techDetailsSlice = createSlice({
 export const {
   setEditMode,
   setAdmin,
-  setTechnologies,
   setTechWindow,
-  addTechnologies,
-  removeTechnologies,
+  addTechnology,
+  removeTechnology,
+  resetTechUpdate,
+  setUpdating,
 } = techDetailsSlice.actions;
 
 export default techDetailsSlice.reducer;

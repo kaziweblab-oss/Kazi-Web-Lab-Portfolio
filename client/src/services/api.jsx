@@ -39,6 +39,39 @@ export const updateProject = async (id, data) => {
 
 // technologies api calling
 export const fetchTechnologies = () => API.get("/api/technologies");
+export const updateTechnologies = async (data) => {
+  try {
+    const response = await API.put("/api/technologies", data);
+
+    return {
+      success: true,
+      message:
+        response?.data?.message || "Technologies Data Updated Successfully.",
+      data: response.data,
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error.response?.data?.message || "Technologies Update Failed.",
+    };
+  }
+};
+
+export const removeTechnologyAPI = async (data) => {
+  try {
+    const response = await API.delete("/api/technologies", { data });
+
+    return {
+      success: true,
+      message: response?.data?.message || "Technologies Removed Successfully.",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: error?.response?.data?.message || "Technologies Removed Failed.",
+    };
+  }
+};
 
 // users api calling
 export const fetchAdmin = () => API.get("/api/admin");
